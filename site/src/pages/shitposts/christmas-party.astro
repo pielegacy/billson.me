@@ -75,6 +75,29 @@ const profanity = [
 	{ hour: '12am', value: 9.2, height: 123 },
 	{ hour: '1am', value: 4.0, height: 53 },
 ]
+
+const profanityNotes = [
+	'Within noise. Someone said "bloody".',
+	'Warm-up. Two "crikeys" disputed.',
+	'First Don Julio order. Index begins to climb.',
+	'Architecture feedback now audible from the bar.',
+	'Peak output. Presenter notes were not recoverable.',
+	'Recoverable but litigious.',
+	'Dropping. Everyone is looking for their coat.',
+]
+
+const slanderSeries = {
+	times: ['7pm', '8pm', '9pm', '10pm', '11pm', '12am', '1am'],
+	x: [50, 135, 220, 305, 390, 475, 560],
+	planned: {
+		y: [217.8, 215.5, 213.3, 211, 211, 208.8, 206.5],
+		values: [1, 2, 3, 4, 4, 5, 6],
+	},
+	actual: {
+		y: [215.5, 211, 199.8, 179.5, 150.3, 103, 53.5],
+		values: [2, 4, 9, 18, 31, 52, 74],
+	},
+}
 ---
 
 <Layout
@@ -83,6 +106,15 @@ const profanity = [
 	noindex
 	nofollow
 >
+	<script is:inline>
+		document.documentElement.classList.add('js')
+	</script>
+	<div
+		id="scroll-progress"
+		aria-hidden="true"
+		class="fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-gradient-to-r from-emerald-500 via-teal-400 to-rose-500"
+	>
+	</div>
 	<div class="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
 		<div class="max-w-5xl mx-auto space-y-10">
 			<!-- Document header -->
@@ -114,25 +146,25 @@ const profanity = [
 				</div>
 				<div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10 border-t border-white/10 bg-black/20">
 					<div class="p-6">
-						<p class="text-4xl font-black text-white">0</p>
+						<p class="text-4xl font-black text-white tabular-nums" data-counter data-target="0" data-suffix="">0</p>
 						<p class="mt-1 text-xs uppercase tracking-wider text-emerald-200/70">
 							Approved Don Julio servings
 						</p>
 					</div>
 					<div class="p-6">
-						<p class="text-4xl font-black text-amber-300">94%</p>
+						<p class="text-4xl font-black text-amber-300 tabular-nums" data-counter data-target="94" data-suffix="%">94%</p>
 						<p class="mt-1 text-xs uppercase tracking-wider text-emerald-200/70">
 							Incident risk after 3+ serves
 						</p>
 					</div>
 					<div class="p-6">
-						<p class="text-4xl font-black text-rose-300">3</p>
+						<p class="text-4xl font-black text-rose-300 tabular-nums" data-counter data-target="3" data-suffix="">3</p>
 						<p class="mt-1 text-xs uppercase tracking-wider text-emerald-200/70">
 							Cloud Platform grief events, 2026
 						</p>
 					</div>
 					<div class="p-6">
-						<p class="text-4xl font-black text-white">12w</p>
+						<p class="text-4xl font-black text-white tabular-nums" data-counter data-target="12" data-suffix="w">12w</p>
 						<p class="mt-1 text-xs uppercase tracking-wider text-emerald-200/70">
 							Avg. recovery of reputation
 						</p>
@@ -140,8 +172,32 @@ const profanity = [
 				</div>
 			</header>
 
+			<!-- Live bulletin ticker -->
+			<div
+				class="overflow-hidden rounded-xl border border-emerald-400/20 bg-emerald-950 py-2 text-emerald-100 shadow-sm [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+				aria-label="Live festive bulletin: Don Julio capped at zero; slander index above guidance; Cloud Platform team confirmed unharmed; water remains approved"
+			>
+				<div class="ticker flex w-max">
+					{
+						[0, 1].map(() => (
+							<div class="flex shrink-0 items-center gap-10 pr-10 text-[11px] font-medium uppercase tracking-[0.2em]">
+								<span class="flex items-center gap-2">
+									<span class="inline-block h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+									Live bulletin — Don Julio capped at zero
+								</span>
+								<span>Slander index above guidance</span>
+								<span class="text-emerald-300">Cloud Platform team confirmed unharmed</span>
+								<span>Water remains approved</span>
+								<span class="text-amber-300">Profanity at 11.4 ppm — Board concerned</span>
+								<span>Muntedness forecast: 87%</span>
+							</div>
+						))
+					}
+				</div>
+			</div>
+
 			<!-- Executive summary -->
-			<section class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 				<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
 					<span class="inline-block h-2 w-2 rounded-full bg-emerald-500 motion-safe:animate-pulse"></span>
 					01 · Executive summary
@@ -166,7 +222,7 @@ const profanity = [
 			</section>
 
 			<!-- Exhibit A: incident probability by beverage -->
-			<section class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 					Exhibit A
 				</p>
@@ -177,10 +233,21 @@ const profanity = [
 					Probability of an "incident" per standard serve. Self-reported, n=1.
 					Confidence intervals unavailable. Sample size: one man.
 				</p>
-				<div class="mt-8 space-y-5">
+				<p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
+					Interactive: hover or select a beverage to inspect the finding.
+				</p>
+				<div class="mt-6 space-y-3">
 					{
-						incidentBars.map((bar) => (
-							<div>
+						incidentBars.map((bar, index) => (
+							<button
+								type="button"
+								class="bev-btn group block w-full rounded-xl border border-transparent px-3 py-2.5 text-left transition-colors hover:border-gray-200 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 aria-pressed:border-emerald-300 aria-pressed:bg-emerald-50 dark:hover:border-gray-700 dark:hover:bg-gray-800/60 dark:aria-pressed:border-emerald-800 dark:aria-pressed:bg-emerald-950/40"
+								data-bev
+								data-label={bar.label}
+								data-value={bar.value}
+								data-note={bar.note}
+								aria-pressed="false"
+							>
 								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 									<span class="font-medium text-gray-800 dark:text-gray-200">{bar.label}</span>
 									<span class="text-sm tabular-nums text-gray-500 dark:text-gray-400">{bar.value}%</span>
@@ -188,20 +255,27 @@ const profanity = [
 								<div class="mt-2 h-4 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
 									<div
 										class:list={[
-											'h-4 rounded-full',
+											'grow-bar h-4 rounded-full',
 											bar.value >= 80
 												? 'bg-gradient-to-r from-rose-500 to-red-600'
 												: bar.value >= 30
 													? 'bg-gradient-to-r from-amber-400 to-orange-500'
 													: 'bg-gradient-to-r from-emerald-500 to-teal-500',
 										]}
-										style={`width: ${bar.value}%`}
+										style={`width: ${bar.value}%; transition-delay: ${index * 80}ms`}
 									/>
 								</div>
 								<p class="mt-1 text-xs text-gray-400 dark:text-gray-500">{bar.note}</p>
-							</div>
+							</button>
 						))
 					}
+				</div>
+				<div
+					id="bev-detail"
+					aria-live="polite"
+					class="mt-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/40 px-4 py-3 text-sm text-gray-600 dark:text-gray-300"
+				>
+					Hover or select a beverage above to inspect the finding.
 				</div>
 				<p class="mt-6 text-xs text-gray-400 dark:text-gray-500">
 					Figure 1. All values fabricated for comedic effect. None of this is real analytics.
@@ -210,7 +284,7 @@ const profanity = [
 
 			<!-- Exhibit B + C: line chart and donut -->
 			<div class="grid gap-6 lg:grid-cols-5">
-				<section class="lg:col-span-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+				<section class="reveal lg:col-span-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 					<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 						Exhibit B
 					</p>
@@ -219,14 +293,19 @@ const profanity = [
 					</h2>
 					<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
 						One "unit" equals one unverifiable claim about a colleague's
-						architecture choices.
+						architecture choices. Hover the chart, scrub the evening, or
+						toggle a series.
 					</p>
-					<svg
-						viewBox="0 0 600 260"
-						role="img"
-						aria-label="Line chart: planned slander stays near zero, actual trajectory with Don Julio rises to 74 units by 1am"
-						class="mt-6 w-full h-auto"
-					>
+					<div id="line-wrap" class="relative mt-6">
+						<svg
+							id="line-svg"
+							viewBox="0 0 600 260"
+							role="img"
+							tabindex="0"
+							aria-label="Interactive line chart: planned slander stays near zero, actual trajectory with Don Julio rises to 74 units by 1am. Use left and right arrow keys to scrub."
+							data-series={JSON.stringify(slanderSeries)}
+							class="line-chart w-full h-auto touch-none select-none rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+						>
 						<g class="stroke-gray-200 dark:stroke-gray-700" stroke-width="1">
 							<line x1="50" y1="220" x2="580" y2="220"></line>
 							<line x1="50" y1="175" x2="580" y2="175"></line>
@@ -250,7 +329,8 @@ const profanity = [
 							stroke-width="3"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							class="stroke-emerald-500"
+							class="line-draw series-el stroke-emerald-500"
+							data-series-el="planned"
 							points="50,217.8 135,215.5 220,213.3 305,211 390,211 475,208.8 560,206.5"
 						></polyline>
 						<polyline
@@ -258,10 +338,11 @@ const profanity = [
 							stroke-width="3"
 							stroke-linecap="round"
 							stroke-linejoin="round"
-							class="stroke-rose-500"
+							class="line-draw series-el stroke-rose-500"
+							data-series-el="actual"
 							points="50,215.5 135,211 220,199.8 305,179.5 390,150.3 475,103 560,53.5"
 						></polyline>
-						<g class="fill-rose-500">
+						<g class="series-el fill-rose-500" data-series-el="actual">
 							<circle cx="390" cy="150.3" r="4"></circle>
 							<circle cx="475" cy="103" r="4"></circle>
 							<circle cx="560" cy="53.5" r="5"></circle>
@@ -276,14 +357,83 @@ const profanity = [
 						<text x="470" y="40" class="fill-rose-600 dark:fill-rose-400" font-size="11" font-weight="600">
 							Actual
 						</text>
-					</svg>
+						<line
+							id="line-guide"
+							x1="0"
+							y1="40"
+							x2="0"
+							y2="220"
+							stroke-width="1"
+							stroke-dasharray="3 4"
+							opacity="0"
+							class="pointer-events-none stroke-gray-500 dark:stroke-gray-400"
+						></line>
+						<circle
+							id="line-dot-planned"
+							cx="0"
+							cy="0"
+							r="4.5"
+							opacity="0"
+							stroke-width="2"
+							class="pointer-events-none fill-emerald-500 stroke-white dark:stroke-gray-900"
+						></circle>
+						<circle
+							id="line-dot-actual"
+							cx="0"
+							cy="0"
+							r="5"
+							opacity="0"
+							stroke-width="2"
+							class="pointer-events-none fill-rose-500 stroke-white dark:stroke-gray-900"
+						></circle>
+						</svg>
+						<div
+							id="line-tooltip"
+							class="pointer-events-none absolute left-0 top-0 z-10 hidden w-max rounded-lg bg-gray-900 px-3 py-2 text-xs text-white shadow-xl ring-1 ring-black/10 dark:bg-gray-100 dark:text-gray-900"
+						></div>
+					</div>
+					<div class="mt-4 flex flex-wrap items-center gap-3">
+						<div class="flex items-center gap-2">
+							<button
+								type="button"
+								data-series-toggle="planned"
+								aria-pressed="true"
+								class="series-btn inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-gray-700 px-3 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 aria-pressed:border-gray-900 aria-pressed:bg-gray-900 aria-pressed:text-white dark:aria-pressed:border-gray-100 dark:aria-pressed:bg-gray-100 dark:aria-pressed:text-gray-900"
+							>
+								<span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+								Planned
+							</button>
+							<button
+								type="button"
+								data-series-toggle="actual"
+								aria-pressed="true"
+								class="series-btn inline-flex items-center gap-1.5 rounded-full border border-gray-200 dark:border-gray-700 px-3 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 aria-pressed:border-gray-900 aria-pressed:bg-gray-900 aria-pressed:text-white dark:aria-pressed:border-gray-100 dark:aria-pressed:bg-gray-100 dark:aria-pressed:text-gray-900"
+							>
+								<span class="inline-block h-2.5 w-2.5 rounded-full bg-rose-500"></span>
+								Actual
+							</button>
+						</div>
+						<label class="ml-auto flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+							Scrub evening
+							<input
+								id="line-scrub"
+								type="range"
+								min="0"
+								max="6"
+								step="1"
+								value="6"
+								aria-label="Scrub the evening from 7pm to 1am"
+								class="h-1.5 w-28 cursor-pointer accent-rose-500"
+							/>
+						</label>
+					</div>
 					<p class="mt-4 text-xs text-gray-400 dark:text-gray-500">
 						Figure 2. The actual line does not come from the drinks. It comes from
 						the decisions made after them.
 					</p>
 				</section>
 
-				<section class="lg:col-span-2 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+				<section class="reveal lg:col-span-2 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 					<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 						Exhibit C
 					</p>
@@ -291,7 +441,8 @@ const profanity = [
 						Root cause attribution
 					</h2>
 					<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-						2026 grief events, by contributing factor.
+						2026 grief events, by contributing factor. Hover or select a
+						slice.
 					</p>
 					<div class="mt-6 flex flex-col items-center">
 						<svg
@@ -302,35 +453,38 @@ const profanity = [
 						>
 							<circle cx="80" cy="80" r="54" fill="none" stroke-width="18" class="stroke-gray-100 dark:stroke-gray-800"></circle>
 							<g transform="rotate(-90 80 80)" fill="none" stroke-width="18">
-								<circle cx="80" cy="80" r="54" class="stroke-emerald-500" stroke-dasharray="230.7 339.3" stroke-dashoffset="0"></circle>
-								<circle cx="80" cy="80" r="54" class="stroke-rose-500" stroke-dasharray="78 339.3" stroke-dashoffset="-230.7"></circle>
-								<circle cx="80" cy="80" r="54" class="stroke-amber-400" stroke-dasharray="30.5 339.3" stroke-dashoffset="-308.7"></circle>
+								<circle cx="80" cy="80" r="54" class="donut-seg stroke-emerald-500" data-seg="cloud" stroke-dasharray="230.7 339.3" stroke-dashoffset="0"></circle>
+								<circle cx="80" cy="80" r="54" class="donut-seg stroke-rose-500" data-seg="julio" stroke-dasharray="78 339.3" stroke-dashoffset="-230.7"></circle>
+								<circle cx="80" cy="80" r="54" class="donut-seg stroke-amber-400" data-seg="decisions" stroke-dasharray="30.5 339.3" stroke-dashoffset="-308.7"></circle>
 							</g>
-							<text x="80" y="76" text-anchor="middle" class="fill-gray-900 dark:fill-gray-100" font-size="18" font-weight="800">68%</text>
-							<text x="80" y="94" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="9">Cloud Platform</text>
+							<text id="donut-value" x="80" y="76" text-anchor="middle" class="fill-gray-900 dark:fill-gray-100" font-size="18" font-weight="800">68%</text>
+							<text id="donut-label" x="80" y="94" text-anchor="middle" class="fill-gray-500 dark:fill-gray-400" font-size="9">Cloud Platform</text>
 						</svg>
-						<ul class="mt-6 w-full space-y-2 text-sm">
-							<li class="flex items-center justify-between gap-3">
-								<span class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-									<span class="inline-block h-3 w-3 rounded-sm bg-emerald-500"></span>
-									Cloud Platform team
-								</span>
-								<span class="tabular-nums text-gray-500 dark:text-gray-400">68%</span>
-							</li>
-							<li class="flex items-center justify-between gap-3">
-								<span class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-									<span class="inline-block h-3 w-3 rounded-sm bg-rose-500"></span>
-									Don Julio
-								</span>
-								<span class="tabular-nums text-gray-500 dark:text-gray-400">23%</span>
-							</li>
-							<li class="flex items-center justify-between gap-3">
-								<span class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-									<span class="inline-block h-3 w-3 rounded-sm bg-amber-400"></span>
-									Own decisions
-								</span>
-								<span class="tabular-nums text-gray-500 dark:text-gray-400">9%</span>
-							</li>
+						<ul class="mt-6 w-full space-y-1 text-sm">
+							{
+								[
+									{ id: 'cloud', label: 'Cloud Platform team', value: '68%', dot: 'bg-emerald-500', center: 'Cloud Platform' },
+									{ id: 'julio', label: 'Don Julio', value: '23%', dot: 'bg-rose-500', center: 'Don Julio' },
+									{ id: 'decisions', label: 'Own decisions', value: '9%', dot: 'bg-amber-400', center: 'Own decisions' },
+								].map((item) => (
+									<li>
+										<button
+											type="button"
+											data-seg-legend={item.id}
+											data-value={item.value}
+											data-label={item.center}
+											aria-pressed="false"
+											class="legend-btn flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:hover:bg-gray-800/60"
+										>
+											<span class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+												<span class:list={['inline-block h-3 w-3 rounded-sm', item.dot]}></span>
+												{item.label}
+											</span>
+											<span class="tabular-nums text-gray-500 dark:text-gray-400">{item.value}</span>
+										</button>
+									</li>
+								))
+							}
 						</ul>
 					</div>
 					<p class="mt-6 text-xs text-gray-400 dark:text-gray-500">
@@ -341,7 +495,7 @@ const profanity = [
 			</div>
 
 			<!-- Don Julio advisory -->
-			<section class="rounded-2xl border-2 border-rose-400 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border-2 border-rose-400 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-6 sm:p-8 shadow-sm">
 				<div class="flex flex-wrap items-start gap-4">
 					<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-rose-600 text-2xl font-black text-white">
 						!
@@ -377,7 +531,7 @@ const profanity = [
 
 			<!-- Exhibit D + gauge -->
 			<div class="grid gap-6 lg:grid-cols-5">
-				<section class="lg:col-span-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+				<section class="reveal lg:col-span-3 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 					<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 						Exhibit D
 					</p>
@@ -386,7 +540,7 @@ const profanity = [
 					</h2>
 					<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
 						Measured in ppm (profanities per minute) by colleagues pretending not
-						to count.
+						to count. Hover or focus a bar for the incident narrative.
 					</p>
 					<svg
 						viewBox="0 0 600 230"
@@ -404,8 +558,16 @@ const profanity = [
 										width="48"
 										height={entry.height}
 										rx="4"
-										class="fill-rose-500 dark:fill-rose-400"
-									/>
+										tabindex="0"
+										role="img"
+										aria-label={`${entry.hour}: ${entry.value} profanities per minute`}
+										data-hour={entry.hour}
+										data-value={entry.value}
+										data-note={profanityNotes[index]}
+										class="pf-bar fill-rose-500 dark:fill-rose-400"
+									>
+										<title>{`${entry.hour} — ${entry.value} ppm`}</title>
+									</rect>
 								))
 							}
 						</g>
@@ -428,27 +590,35 @@ const profanity = [
 							9pm: first Don Julio order
 						</text>
 					</svg>
+					<p
+						id="pf-detail"
+						aria-live="polite"
+						class="mt-3 rounded-lg border border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/40 px-3 py-2 text-xs text-gray-600 dark:text-gray-300"
+					>
+						Hover or focus a bar for the incident narrative.
+					</p>
 					<p class="mt-4 text-xs text-gray-400 dark:text-gray-500">
 						Figure 4. Peak output recorded at 11pm. Presenter notes were not
 						recoverable.
 					</p>
 				</section>
 
-				<section class="lg:col-span-2 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm flex flex-col">
+				<section class="reveal lg:col-span-2 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm flex flex-col">
 					<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 						Exhibit E
 					</p>
 					<h2 class="mt-1 text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">
-						Muntedness forecast
+						Muntedness simulator
 					</h2>
 					<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-						Projected condition at 11pm, based on current ordering pattern.
+						Projected condition at 11pm. Move the slider and toggle Don Julio
+						to model the advisory scenario.
 					</p>
 					<div class="mt-6 flex-1 flex flex-col items-center justify-center">
 						<svg
 							viewBox="0 0 200 120"
 							role="img"
-							aria-label="Gauge showing 87 percent muntedness at 11pm"
+							aria-label="Gauge showing projected muntedness from 0 to 100 percent"
 							class="w-full max-w-xs h-auto"
 						>
 							<path
@@ -459,31 +629,80 @@ const profanity = [
 								class="stroke-gray-100 dark:stroke-gray-800"
 							></path>
 							<path
+								id="gauge-arc"
 								d="M 30 100 A 70 70 0 0 1 170 100"
 								fill="none"
 								stroke-width="16"
 								stroke-linecap="round"
-								class="stroke-rose-500"
-								stroke-dasharray="191.3 219.9"
+								class="gauge-arc stroke-rose-500"
+								stroke-dasharray="219.9"
+								stroke-dashoffset="28.6"
 							></path>
-							<text x="100" y="86" text-anchor="middle" class="fill-gray-900 dark:fill-gray-100" font-size="34" font-weight="900">87%</text>
-							<text x="100" y="106" text-anchor="middle" class="fill-rose-500" font-size="11" font-weight="700">MUNTED</text>
+							<text id="gauge-value" x="100" y="86" text-anchor="middle" class="fill-gray-900 dark:fill-gray-100 tabular-nums" font-size="34" font-weight="900">87%</text>
+							<text id="gauge-label" x="100" y="106" text-anchor="middle" class="fill-rose-500" font-size="11" font-weight="700">MUNTED</text>
 							<text x="30" y="118" text-anchor="middle" class="fill-gray-400 dark:fill-gray-500" font-size="9">Sober</text>
 							<text x="170" y="118" text-anchor="middle" class="fill-gray-400 dark:fill-gray-500" font-size="9">Blind</text>
 						</svg>
-						<p class="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
-							Margin of error: ±13%, depending on whether someone orders
-							"one more round".
+						<div class="mt-4 w-full rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/40 p-4">
+							<div class="flex items-center justify-between gap-3">
+								<label
+									for="drinks-slider"
+									class="text-sm font-medium text-gray-800 dark:text-gray-100"
+								>
+									Standard drinks consumed
+								</label>
+								<output
+									id="drinks-value"
+									for="drinks-slider"
+									class="rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-gray-700 dark:text-gray-200"
+								>
+									4
+								</output>
+							</div>
+							<input
+								id="drinks-slider"
+								type="range"
+								min="0"
+								max="8"
+								step="1"
+								value="4"
+								aria-describedby="gauge-status"
+								class="mt-3 w-full cursor-pointer accent-rose-500"
+							/>
+							<div class="mt-1 flex items-center justify-between text-[11px] uppercase tracking-wider text-gray-400 dark:text-gray-500">
+								<span>0 · Sober</span>
+								<span>8 · Blind</span>
+							</div>
+							<label class="mt-4 flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2.5">
+								<span class="text-sm font-medium text-gray-800 dark:text-gray-100">
+									Don Julio involved
+									<span class="block text-xs font-normal text-rose-600/80 dark:text-rose-400/80">
+										Advisory scenario — not a suggestion
+									</span>
+								</span>
+								<input id="dj-toggle" type="checkbox" checked class="peer sr-only" />
+								<span
+									class="relative inline-block h-6 w-11 shrink-0 rounded-full bg-gray-200 dark:bg-gray-700 transition-colors peer-checked:bg-rose-500 peer-focus-visible:ring-2 peer-focus-visible:ring-rose-400 dark:peer-focus-visible:ring-offset-gray-900 peer-focus-visible:ring-offset-2 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5"
+								></span>
+							</label>
+						</div>
+						<p
+							id="gauge-status"
+							aria-live="polite"
+							class="mt-4 w-full rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/30 px-3 py-2 text-xs text-rose-800 dark:text-rose-200"
+						>
+							At this trajectory: munted. Incident risk 87%. The advisory remains
+							in force.
 						</p>
 					</div>
 					<p class="mt-4 text-xs text-gray-400 dark:text-gray-500">
-						Figure 5. Forecast assumes no intervention.
+						Figure 5. Forecast updates live. The real evening does not.
 					</p>
 				</section>
 			</div>
 
 			<!-- Risk matrix -->
-			<section class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 					Exhibit F
 				</p>
@@ -500,32 +719,32 @@ const profanity = [
 					</div>
 					<div>
 						<div class="grid grid-cols-3 gap-3">
-							<div class="rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 p-4 min-h-28 text-sm text-emerald-800 dark:text-emerald-300">
+							<div class="lift rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-900 p-4 min-h-28 text-sm text-emerald-800 dark:text-emerald-300">
 								<p class="font-semibold">Chatty</p>
 								<p class="mt-1 text-xs opacity-80">Low likelihood · Low severity</p>
 								<p class="mt-2 text-xs">Recoverable with a cup of tea.</p>
 							</div>
-							<div class="rounded-xl bg-amber-100 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 p-4 min-h-28 text-sm text-amber-800 dark:text-amber-300">
+							<div class="lift rounded-xl bg-amber-100 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 p-4 min-h-28 text-sm text-amber-800 dark:text-amber-300">
 								<p class="font-semibold">Loose</p>
 								<p class="mt-1 text-xs opacity-80">Medium likelihood · Medium severity</p>
 								<p class="mt-2 text-xs">Anecdotes begin to have witnesses.</p>
 							</div>
-							<div class="rounded-xl bg-orange-100 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-900 p-4 min-h-28 text-sm text-orange-800 dark:text-orange-300">
+							<div class="lift rounded-xl bg-orange-100 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-900 p-4 min-h-28 text-sm text-orange-800 dark:text-orange-300">
 								<p class="font-semibold">Munted</p>
 								<p class="mt-1 text-xs opacity-80">High likelihood · Medium severity</p>
 								<p class="mt-2 text-xs">Slang replaces nouns. Manager notices.</p>
 							</div>
-							<div class="rounded-xl bg-amber-100 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 p-4 min-h-28 text-sm text-amber-800 dark:text-amber-300">
+							<div class="lift rounded-xl bg-amber-100 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-900 p-4 min-h-28 text-sm text-amber-800 dark:text-amber-300">
 								<p class="font-semibold">Legless</p>
 								<p class="mt-1 text-xs opacity-80">Low likelihood · Medium severity</p>
 								<p class="mt-2 text-xs">A fire drill hazard with opinions.</p>
 							</div>
-							<div class="rounded-xl bg-rose-200 dark:bg-rose-950/70 border-2 border-rose-400 dark:border-rose-800 p-4 min-h-28 text-sm text-rose-900 dark:text-rose-200 shadow-sm">
+							<div class="lift rounded-xl bg-rose-200 dark:bg-rose-950/70 border-2 border-rose-400 dark:border-rose-800 p-4 min-h-28 text-sm text-rose-900 dark:text-rose-200 shadow-sm">
 								<p class="font-semibold">Fuckeyed</p>
 								<p class="mt-1 text-xs opacity-80">Medium likelihood · High severity</p>
 								<p class="mt-2 text-xs">Slander enters the chat. Screenshots are taken.</p>
 							</div>
-							<div class="rounded-xl bg-rose-200 dark:bg-rose-950/70 border-2 border-rose-400 dark:border-rose-800 p-4 min-h-28 text-sm text-rose-900 dark:text-rose-200 shadow-sm">
+							<div class="lift rounded-xl bg-rose-200 dark:bg-rose-950/70 border-2 border-rose-400 dark:border-rose-800 p-4 min-h-28 text-sm text-rose-900 dark:text-rose-200 shadow-sm">
 								<p class="font-semibold">Blind</p>
 								<p class="mt-1 text-xs opacity-80">High likelihood · High severity</p>
 								<p class="mt-2 text-xs">Coats, venues and reputations go missing.</p>
@@ -542,7 +761,7 @@ const profanity = [
 			</section>
 
 			<!-- Stage ladder -->
-			<section class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 					07 · Progression model
 				</p>
@@ -551,11 +770,12 @@ const profanity = [
 				</h2>
 				<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
 					A staged capability model. Please do not aim for the upper levels.
+					The simulator highlights your current rung.
 				</p>
 				<ol class="mt-8 space-y-6">
 					{
 						stages.map((stage, index) => (
-							<li>
+							<li data-stage={index} class="stage-item">
 								<div class="flex flex-wrap items-baseline justify-between gap-2">
 									<span class="font-semibold text-gray-900 dark:text-gray-100">
 										Stage {index + 1}: {stage.name}
@@ -567,14 +787,14 @@ const profanity = [
 								<div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
 									<div
 										class:list={[
-											'h-3 rounded-full',
+											'grow-bar h-3 rounded-full',
 											index >= 4
 												? 'bg-gradient-to-r from-rose-500 to-red-600'
 												: index === 3
 													? 'bg-gradient-to-r from-orange-400 to-amber-500'
 													: 'bg-gradient-to-r from-emerald-500 to-teal-500',
 										]}
-										style={`width: ${stage.width}%`}
+										style={`width: ${stage.width}%; transition-delay: ${index * 90}ms`}
 									/>
 								</div>
 								<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{stage.desc}</p>
@@ -585,7 +805,7 @@ const profanity = [
 			</section>
 
 			<!-- Benefits callout -->
-			<section class="rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-6 sm:p-8 shadow-sm">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
 					08 · Business case
 				</p>
@@ -599,20 +819,20 @@ const profanity = [
 				</p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
 					<div class="rounded-xl bg-white/70 dark:bg-black/20 p-5">
-						<p class="text-3xl font-black text-emerald-700 dark:text-emerald-300">73%</p>
+						<p class="text-3xl font-black text-emerald-700 dark:text-emerald-300 tabular-nums" data-counter data-target="73" data-suffix="%">73%</p>
 						<p class="mt-1 text-sm text-emerald-900/80 dark:text-emerald-100/80">
 							fewer screenshots of you circulating in the group chat the next
 							morning.
 						</p>
 					</div>
 					<div class="rounded-xl bg-white/70 dark:bg-black/20 p-5">
-						<p class="text-3xl font-black text-emerald-700 dark:text-emerald-300">41%</p>
+						<p class="text-3xl font-black text-emerald-700 dark:text-emerald-300 tabular-nums" data-counter data-target="41" data-suffix="%">41%</p>
 						<p class="mt-1 text-sm text-emerald-900/80 dark:text-emerald-100/80">
 							fewer apology messages drafted at 9:04am and deleted at 9:06am.
 						</p>
 					</div>
 					<div class="rounded-xl bg-white/70 dark:bg-black/20 p-5">
-						<p class="text-3xl font-black text-emerald-700 dark:text-emerald-300">100%</p>
+						<p class="text-3xl font-black text-emerald-700 dark:text-emerald-300 tabular-nums" data-counter data-target="100" data-suffix="%">100%</p>
 						<p class="mt-1 text-sm text-emerald-900/80 dark:text-emerald-100/80">
 							reduction in "I don't remember saying that" conversations with
 							People &amp; Culture.
@@ -633,7 +853,7 @@ const profanity = [
 			</section>
 
 			<!-- Avoiding shitfaced callout -->
-			<section class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 					09 · Additional quantified upside
 				</p>
@@ -663,7 +883,7 @@ const profanity = [
 			</section>
 
 			<!-- Lexicon -->
-			<section class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-sm">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 					10 · Glossary
 				</p>
@@ -699,7 +919,7 @@ const profanity = [
 			</section>
 
 			<!-- Acknowledgement -->
-			<section class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gradient-to-br from-gray-50 to-emerald-50 dark:from-gray-900 dark:to-emerald-950/50 p-6 sm:p-8 shadow-sm">
+			<section class="reveal rounded-2xl border border-gray-200 dark:border-gray-800 bg-gradient-to-br from-gray-50 to-emerald-50 dark:from-gray-900 dark:to-emerald-950/50 p-6 sm:p-8 shadow-sm">
 				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
 					11 · Employee acknowledgement
 				</p>
@@ -749,7 +969,7 @@ const profanity = [
 			</section>
 
 			<!-- Colophon -->
-			<footer class="rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 px-6 py-5 text-center">
+			<footer class="reveal rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 px-6 py-5 text-center">
 				<p class="text-sm text-gray-500 dark:text-gray-400">
 					Prepared by the Festive Governance Office, People Experience &amp;
 					Risk. All charts, statistics and incident counts on this page are
@@ -758,10 +978,497 @@ const profanity = [
 				<p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
 					Page built by <span class="font-medium text-gray-500 dark:text-gray-400">DeepSeek V4.1 Flash</span>{' '}
 					(<code class="font-mono">deepseek-v4.1-flash</code>{' '}via{' '}
-					<code class="font-mono">opencode-go</code>) — roughly 18,000 tokens,
-					prompt and completion combined.
+					<code class="font-mono">opencode-go</code>) — roughly 26,000 tokens,
+					prompt and completion combined, across the original page and this
+					interactive revision.
 				</p>
 			</footer>
 		</div>
 	</div>
+
+	<style>
+		.ticker {
+			animation: ticker 42s linear infinite;
+		}
+		.ticker:hover {
+			animation-play-state: paused;
+		}
+		@keyframes ticker {
+			from {
+				transform: translateX(0);
+			}
+			to {
+				transform: translateX(-50%);
+			}
+		}
+
+		.grow-bar {
+			transform-origin: left center;
+		}
+
+		.donut-seg {
+			cursor: pointer;
+			transition: opacity 0.25s ease, stroke-width 0.25s ease;
+		}
+
+		.gauge-arc {
+			transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+				stroke 0.3s ease;
+		}
+
+		.line-draw {
+			transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		.series-el {
+			transition: opacity 0.3s ease;
+		}
+
+		.pf-bar {
+			cursor: pointer;
+			transform-box: fill-box;
+			transform-origin: bottom;
+			transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+				filter 0.2s ease;
+			outline: none;
+		}
+		.pf-bar:hover,
+		.pf-bar:focus-visible {
+			filter: brightness(1.15) saturate(1.25);
+		}
+		.pf-bar:focus-visible {
+			stroke: rgb(244 63 94);
+			stroke-width: 2;
+		}
+
+		.stage-item {
+			transition: transform 0.35s ease;
+		}
+		.stage-active {
+			transform: translateX(6px);
+		}
+
+		.lift {
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+		.lift:hover {
+			transform: translateY(-4px) scale(1.015);
+			box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.3);
+		}
+
+		.legend-active {
+			background-color: rgb(243 244 246);
+		}
+		:global(html[data-theme='dark']) .legend-active {
+			background-color: rgb(31 41 55 / 0.7);
+		}
+
+		html.js .reveal {
+			opacity: 0;
+			transform: translateY(18px);
+			transition: opacity 0.6s ease, transform 0.6s ease;
+		}
+		html.js .reveal.is-visible {
+			opacity: 1;
+			transform: none;
+		}
+		html.js .reveal .grow-bar {
+			transform: scaleX(0);
+			transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		html.js .reveal.is-visible .grow-bar {
+			transform: scaleX(1);
+		}
+		html.js .reveal .pf-bar {
+			transform: scaleY(0);
+		}
+		html.js .reveal.is-visible .pf-bar {
+			transform: scaleY(1);
+		}
+		html.js .reveal:not(.is-visible) .gauge-arc {
+			stroke-dashoffset: 219.9;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.ticker {
+				animation: none;
+			}
+			html.js .reveal {
+				opacity: 1;
+				transform: none;
+				transition: none;
+			}
+			html.js .reveal .grow-bar,
+			html.js .reveal .pf-bar {
+				transform: none;
+				transition: none;
+			}
+			.gauge-arc,
+			.line-draw,
+			.donut-seg,
+			.lift {
+				transition: none;
+			}
+		}
+	</style>
+
+	<script>
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+		// Scroll progress bar
+		const progress = document.getElementById('scroll-progress')
+		const setProgress = () => {
+			if (!progress) return
+			const max = document.documentElement.scrollHeight - window.innerHeight
+			const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0
+			progress.style.transform = `scaleX(${ratio})`
+		}
+		window.addEventListener('scroll', setProgress, { passive: true })
+		window.addEventListener('resize', setProgress)
+		setProgress()
+
+		// Animated hero / benefit counters
+		const counterObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue
+					const el = entry.target as HTMLElement
+					counterObserver.unobserve(el)
+					const target = Number(el.dataset.target ?? 0)
+					const suffix = el.dataset.suffix ?? ''
+					if (reduceMotion || target === 0) {
+						el.textContent = `${target}${suffix}`
+						continue
+					}
+					const start = performance.now()
+					const duration = 1400
+					const tick = (now: number) => {
+						const p = Math.min(1, (now - start) / duration)
+						const eased = 1 - Math.pow(1 - p, 3)
+						el.textContent = `${Math.round(target * eased)}${suffix}`
+						if (p < 1) requestAnimationFrame(tick)
+					}
+					requestAnimationFrame(tick)
+				}
+			},
+			{ threshold: 0.4 },
+		)
+		document.querySelectorAll<HTMLElement>('[data-counter]').forEach((el) => {
+			counterObserver.observe(el)
+		})
+
+		// Reveal-on-scroll
+		const revealObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue
+					entry.target.classList.add('is-visible')
+					revealObserver.unobserve(entry.target)
+				}
+			},
+			{ threshold: 0.08, rootMargin: '0px 0px -30px 0px' },
+		)
+		document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+			revealObserver.observe(el)
+		})
+
+		// Line-draw animation
+		const linePaths = document.querySelectorAll<SVGPolylineElement>('.line-draw')
+		if (!reduceMotion) {
+			linePaths.forEach((path) => {
+				const length = path.getTotalLength()
+				path.style.strokeDasharray = `${length}`
+				path.style.strokeDashoffset = `${length}`
+			})
+			const lineObserver = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						if (!entry.isIntersecting) continue
+						;(entry.target as SVGElement).style.strokeDashoffset = '0'
+						lineObserver.unobserve(entry.target)
+					}
+				},
+				{ threshold: 0.25 },
+			)
+			linePaths.forEach((path) => lineObserver.observe(path))
+		}
+
+		// Exhibit A — beverage selector
+		const bevButtons = Array.from(
+			document.querySelectorAll<HTMLButtonElement>('[data-bev]'),
+		)
+		const bevDetail = document.getElementById('bev-detail')
+		let selectedBev: HTMLButtonElement | null = null
+		const renderBev = (btn: HTMLButtonElement | null) => {
+			if (!bevDetail) return
+			if (!btn) {
+				bevDetail.textContent =
+					'Hover or select a beverage above to inspect the finding.'
+				return
+			}
+			bevDetail.textContent = `${btn.dataset.label} — incident probability ${btn.dataset.value}%. ${btn.dataset.note}`
+		}
+		bevButtons.forEach((btn) => {
+			btn.addEventListener('pointerenter', () => renderBev(btn))
+			btn.addEventListener('focus', () => renderBev(btn))
+			btn.addEventListener('pointerleave', () => renderBev(selectedBev))
+			btn.addEventListener('blur', () => renderBev(selectedBev))
+			btn.addEventListener('click', () => {
+				selectedBev = selectedBev === btn ? null : btn
+				bevButtons.forEach((b) =>
+					b.setAttribute('aria-pressed', String(b === selectedBev)),
+				)
+				renderBev(selectedBev ?? btn)
+			})
+		})
+
+		// Exhibit B — interactive slander chart
+		const slanderSvg = document.getElementById('line-svg') as SVGSVGElement | null
+		if (slanderSvg) {
+			const data = JSON.parse(slanderSvg.dataset.series ?? '{}') as {
+				times: string[]
+				x: number[]
+				planned: { y: number[]; values: number[] }
+				actual: { y: number[]; values: number[] }
+			}
+			const guide = document.getElementById('line-guide')
+			const dotPlanned = document.getElementById('line-dot-planned')
+			const dotActual = document.getElementById('line-dot-actual')
+			const tooltip = document.getElementById('line-tooltip')
+			const scrub = document.getElementById('line-scrub') as HTMLInputElement | null
+			const toggles = Array.from(
+				document.querySelectorAll<HTMLButtonElement>('[data-series-toggle]'),
+			)
+			const visible = { planned: true, actual: true }
+			let activeIndex = -1
+			let pinnedIndex = -1
+
+			const renderTooltip = (index: number) => {
+				if (!tooltip) return
+				const plannedVal = data.planned.values[index]
+				const actualVal = data.actual.values[index]
+				tooltip.innerHTML = `<div class="mb-1 font-semibold">${data.times[index]}</div>
+					<div class="flex items-center gap-2 ${visible.planned ? '' : 'opacity-40'}">
+						<span class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+						Planned <span class="ml-auto pl-3 tabular-nums font-semibold">${plannedVal}</span>
+					</div>
+					<div class="mt-0.5 flex items-center gap-2 ${visible.actual ? '' : 'opacity-40'}">
+						<span class="inline-block h-2 w-2 rounded-full bg-rose-500"></span>
+						Actual <span class="ml-auto pl-3 tabular-nums font-semibold">${actualVal}</span>
+					</div>`
+			}
+
+			const showIndex = (index: number) => {
+				activeIndex = index
+				if (index < 0) {
+					guide?.setAttribute('opacity', '0')
+					dotPlanned?.setAttribute('opacity', '0')
+					dotActual?.setAttribute('opacity', '0')
+					tooltip?.classList.add('hidden')
+					return
+				}
+				const x = data.x[index]
+				const yp = data.planned.y[index]
+				const ya = data.actual.y[index]
+				if (guide) {
+					guide.setAttribute('x1', String(x))
+					guide.setAttribute('x2', String(x))
+					guide.setAttribute('opacity', '1')
+				}
+				if (dotPlanned) {
+					dotPlanned.setAttribute('cx', String(x))
+					dotPlanned.setAttribute('cy', String(yp))
+					dotPlanned.setAttribute('opacity', visible.planned ? '1' : '0')
+				}
+				if (dotActual) {
+					dotActual.setAttribute('cx', String(x))
+					dotActual.setAttribute('cy', String(ya))
+					dotActual.setAttribute('opacity', visible.actual ? '1' : '0')
+				}
+				renderTooltip(index)
+				if (tooltip) {
+					tooltip.classList.remove('hidden')
+					const rect = slanderSvg.getBoundingClientRect()
+					const xPx = (x / 600) * rect.width
+					const minY = Math.min(yp, ya)
+					const yPx = (minY / 260) * rect.height
+					tooltip.style.left = `${xPx}px`
+					tooltip.style.top = `${Math.max(4, yPx - 84)}px`
+					tooltip.style.transform =
+						index <= 1
+							? 'translateX(-6%)'
+							: index >= 5
+								? 'translateX(-94%)'
+								: 'translateX(-50%)'
+				}
+				if (scrub && Number(scrub.value) !== index) {
+					scrub.value = String(index)
+				}
+			}
+
+			const nearestIndex = (clientX: number) => {
+				const rect = slanderSvg.getBoundingClientRect()
+				const xv = ((clientX - rect.left) / rect.width) * 600
+				let best = 0
+				data.x.forEach((v, i) => {
+					if (Math.abs(v - xv) < Math.abs(data.x[best] - xv)) best = i
+				})
+				return best
+			}
+
+			slanderSvg.addEventListener('pointermove', (e) =>
+				showIndex(nearestIndex(e.clientX)),
+			)
+			slanderSvg.addEventListener('pointerdown', (e) =>
+				showIndex(nearestIndex(e.clientX)),
+			)
+			slanderSvg.addEventListener('pointerleave', () => showIndex(pinnedIndex))
+			slanderSvg.addEventListener('blur', () => showIndex(pinnedIndex))
+			slanderSvg.addEventListener('keydown', (e) => {
+				if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+				e.preventDefault()
+				const from = activeIndex < 0 ? data.times.length - 1 : activeIndex
+				const next = Math.max(
+					0,
+					Math.min(
+						data.times.length - 1,
+						from + (e.key === 'ArrowRight' ? 1 : -1),
+					),
+				)
+				pinnedIndex = next
+				showIndex(next)
+			})
+			scrub?.addEventListener('input', () => {
+				pinnedIndex = Number(scrub.value)
+				showIndex(pinnedIndex)
+			})
+			toggles.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const name = btn.dataset.seriesToggle as 'planned' | 'actual'
+					visible[name] = !visible[name]
+					btn.setAttribute('aria-pressed', String(visible[name]))
+					document
+						.querySelectorAll<SVGElement>(`[data-series-el="${name}"]`)
+						.forEach((el) => {
+							el.style.opacity = visible[name] ? '1' : '0.2'
+						})
+					if (activeIndex >= 0) showIndex(activeIndex)
+				})
+			})
+		}
+
+		// Exhibit C — donut legend interactions
+		const donutSegs = Array.from(
+			document.querySelectorAll<SVGCircleElement>('.donut-seg'),
+		)
+		const legendButtons = Array.from(
+			document.querySelectorAll<HTMLButtonElement>('[data-seg-legend]'),
+		)
+		if (donutSegs.length && legendButtons.length) {
+			const donutValue = document.getElementById('donut-value')
+			const donutLabel = document.getElementById('donut-label')
+			let locked: string | null = null
+			const setDonut = (id: string | null) => {
+				const activeId = id ?? 'cloud'
+				donutSegs.forEach((seg) => {
+					const on = seg.dataset.seg === activeId
+					seg.style.opacity = id && !on ? '0.3' : '1'
+					seg.style.strokeWidth = on && id ? '22' : '18'
+				})
+				legendButtons.forEach((btn) => {
+					const on = btn.dataset.segLegend === id
+					btn.classList.toggle('legend-active', on)
+					btn.setAttribute('aria-pressed', id ? String(on) : 'false')
+				})
+				const chosen = legendButtons.find(
+					(b) => b.dataset.segLegend === activeId,
+				)
+				if (donutValue && chosen) donutValue.textContent = chosen.dataset.value ?? ''
+				if (donutLabel && chosen) donutLabel.textContent = chosen.dataset.label ?? ''
+			}
+			legendButtons.forEach((btn) => {
+				const id = btn.dataset.segLegend ?? ''
+				btn.addEventListener('pointerenter', () => setDonut(id))
+				btn.addEventListener('focus', () => setDonut(id))
+				btn.addEventListener('pointerleave', () => setDonut(locked))
+				btn.addEventListener('blur', () => setDonut(locked))
+				btn.addEventListener('click', () => {
+					locked = locked === id ? null : id
+					setDonut(locked)
+				})
+			})
+			donutSegs.forEach((seg) => {
+				const id = seg.dataset.seg ?? ''
+				seg.addEventListener('pointerenter', () => setDonut(id))
+				seg.addEventListener('pointerleave', () => setDonut(locked))
+			})
+			setDonut(null)
+		}
+
+		// Exhibit D — profanity bar narrative
+		const pfBars = Array.from(document.querySelectorAll<SVGRectElement>('.pf-bar'))
+		const pfDetail = document.getElementById('pf-detail')
+		pfBars.forEach((bar) => {
+			const show = () => {
+				if (!pfDetail) return
+				pfDetail.textContent = `${bar.dataset.hour} — ${bar.dataset.value} ppm. ${bar.dataset.note}`
+			}
+			bar.addEventListener('pointerenter', show)
+			bar.addEventListener('focus', show)
+			bar.addEventListener('click', show)
+		})
+
+		// Exhibit E — muntedness simulator
+		const drinksSlider = document.getElementById('drinks-slider') as HTMLInputElement | null
+		const djToggle = document.getElementById('dj-toggle') as HTMLInputElement | null
+		if (drinksSlider && djToggle) {
+			const arc = document.getElementById('gauge-arc')
+			const valueEl = document.getElementById('gauge-value')
+			const labelEl = document.getElementById('gauge-label')
+			const drinksOut = document.getElementById('drinks-value')
+			const statusEl = document.getElementById('gauge-status')
+			const stageEls = Array.from(document.querySelectorAll<HTMLLIElement>('[data-stage]'))
+			const stageIndexFor = [0, 0, 1, 2, 3, 4, 5, 5, 5]
+			const stageNames = ['COMPOSED', 'CHATTY', 'LOOSE', 'MUNTED', 'FUCKEYED', 'BLIND']
+			const base = [0, 6, 16, 34, 58, 76, 90, 97, 100]
+			const djBonus = [0, 6, 13, 20, 29, 34, 34, 34, 34]
+			const palettes = [
+				{ stroke: 'stroke-emerald-500', fill: 'fill-emerald-500' },
+				{ stroke: 'stroke-amber-500', fill: 'fill-amber-500' },
+				{ stroke: 'stroke-rose-500', fill: 'fill-rose-500' },
+			]
+			const update = () => {
+				const drinks = Number(drinksSlider.value)
+				const withDj = djToggle.checked
+				const pct = Math.min(100, base[drinks] + (withDj ? djBonus[drinks] : 0))
+				const stageIdx = stageIndexFor[drinks]
+				const palette = pct < 34 ? palettes[0] : pct < 64 ? palettes[1] : palettes[2]
+				if (arc) {
+					arc.style.strokeDashoffset = String(219.9 * (1 - pct / 100))
+					arc.classList.remove('stroke-emerald-500', 'stroke-amber-500', 'stroke-rose-500')
+					arc.classList.add(palette.stroke)
+				}
+				if (valueEl) valueEl.textContent = `${pct}%`
+				if (labelEl) {
+					labelEl.textContent = stageNames[stageIdx]
+					labelEl.classList.remove('fill-emerald-500', 'fill-amber-500', 'fill-rose-500')
+					labelEl.classList.add(palette.fill)
+				}
+				if (drinksOut) drinksOut.textContent = String(drinks)
+				if (statusEl) {
+					statusEl.textContent = `At this trajectory: ${stageNames[stageIdx].toLowerCase()}. Incident risk ${pct}%. ${
+						withDj
+							? 'Don Julio is in play — the advisory is not a suggestion.'
+							: 'Don Julio is not in play. Keep it that way.'
+					}`
+				}
+				stageEls.forEach((el) => {
+					el.classList.toggle('stage-active', Number(el.dataset.stage) === stageIdx)
+				})
+			}
+			drinksSlider.addEventListener('input', update)
+			djToggle.addEventListener('change', update)
+			update()
+		}
+	</script>
 </Layout>
