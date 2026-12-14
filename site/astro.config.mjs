@@ -15,8 +15,8 @@ export default defineConfig({
   integrations: [
     // Generate sitemap for SEO and AI agent discovery
     sitemap({
-      // Include all pages in the sitemap
-      filter: (page) => true,
+      // Include all pages except unlisted shitposts
+      filter: (page) => !page.includes('/shitposts/'),
       // Customize the sitemap output
       customPages: [],
     }),
